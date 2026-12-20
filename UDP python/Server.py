@@ -1,9 +1,9 @@
 from socket import *
 
 ServerPort = 12000
-#服务器也需要初始化让操作系统知道你将要使用什么传输协议和ip地址
+# Ask the operating system to create an IPv4 UDP socket for the server.
 ServerSocket = socket(AF_INET,SOCK_DGRAM)
-#这个是将端口12000分配给这个Socket
+# Bind port 12000 to this socket.
 try:
     ServerSocket.bind(('',ServerPort))
 except OSError:
@@ -15,7 +15,7 @@ print('服务器已经准备好了')
 
 while True:
     try:
-        #接收客户端的讯息
+        # Receive a message from the client.
         Message,addr = ServerSocket.recvfrom(2048)
 
         DecodeMessage = Message.decode().upper()
